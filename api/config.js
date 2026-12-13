@@ -6,7 +6,7 @@ export default async function handler(req, res) {
     if (req.method === "OPTIONS") return res.status(200).end();
 
     const SUPABASE_URL = "https://dcvuoyzeotsprvhijiyk.supabase.co"; 
-    const SUPABASE_KEY = "sb_publishable_JcmxAqQRLi4ETKn6flk8Rg_u4jGEf1J";     
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjdnVveXplb3RzcHJ2aGlqaXlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNjE4MDcsImV4cCI6MjExMjczNzgwN30.3WhxPw0p5YrM08O_Nmx0nZrBE_-Emxzs4JgWJOufO-M";
     
     const headers = {
         "apikey": SUPABASE_KEY,
@@ -60,7 +60,7 @@ export default async function handler(req, res) {
                     nama_ress: req.body.nama_ress,
                     show_google: req.body.show_google,
                     show_facebook: req.body.show_facebook,
-                    pw_repeat: req.body.pw_repeat 
+                    pw_repeat: req.body.pw_repeat
                 })
             });
             if (!r.ok) throw new Error(await r.text());
@@ -68,7 +68,7 @@ export default async function handler(req, res) {
         } catch (e) { return res.status(500).json({ error: e.message }); }
     }
 
-    // ==================== DELETE (HAPUS LOG) ====================
+    // ==================== DELETE ====================
     if (req.method === "DELETE") {
         try {
             const r = await fetch(`${SUPABASE_URL}/rest/v1/logs_result?web_id=eq.${WEB_ID}`, {
