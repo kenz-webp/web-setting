@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Control Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#4388ff;
+  --cyan:#83d9ff;
+  --border:rgba(77,137,255,.25);
+  --bg-card:#0f1b35;
+  --bg-input:#050b18;
+}
+body{
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 0%,#112854 0%,transparent 50%),#050814;
+  color:#fff;
+  font-family:'Inter', -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  padding:20px 15px 40px;
+}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:25px;margin-top:10px; position:relative;}
+.secure{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:20px;
+  border:1px solid var(--border);
+  background:rgba(28,63,117,.25);
+  color:#9ccaff;font-size:10px;font-weight:800;
+  letter-spacing:1.5px;margin-bottom:15px;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#00d6a0;box-shadow:0 0 8px #00d6a0}
+h1{font-size:26px;letter-spacing:-0.5px;font-weight:850;margin-bottom:8px; font-family:'Outfit',sans-serif;}
+h1 span{color:#69a9ff}
+.subtitle{color:#83d9ff;font-size:13px}
+
+/* TOMBOL LOGOUT */
+.btn-logout{
+  position:absolute; top:0; right:0;
+  width:36px; height:36px; border-radius:10px;
+  background:rgba(255,0,0,0.15); border:1px solid rgba(255,0,0,0.4);
+  color:#ff4d4d; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:14px; transition:0.2s;
+}
+.btn-logout:hover{background:rgba(255,0,0,0.3);}
+
+/* STATISTIK */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:25px}
+.stat{
+  height:95px;border:1px solid var(--border);
+  border-radius:18px;background:rgba(10,24,51,.75);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;
+}
+.stat.active{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:#5799ff;box-shadow:0 4px 15px #2467d633}
+.stat small{color:#91d9ff;font-size:11px;font-weight:800;letter-spacing:1px}
+.stat strong{font-size:28px;margin-top:5px}
+
+/* TOMBOL RESET LOG */
+.btn-reset{
+  position:absolute; top:8px; right:8px;
+  width:26px; height:26px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:8px; color:#fff; font-size:12px;
+  cursor:pointer; transition:0.2s;
+}
+.btn-reset:hover{background:rgba(255,0,0,0.4); border-color:#ff4d4d;}
+
+/* PANEL */
+.panel{
+  background:linear-gradient(145deg,rgba(15,30,62,.95),rgba(9,19,43,.95));
+  border:1px solid var(--border);
+  border-radius:22px;padding:20px 15px;
+  margin-bottom:20px;
+}
+
+/* SECTION HEAD */
+.section-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:15px;border-bottom:1px solid var(--border);
+  margin-bottom:15px;
+}
+.section-head h3{font-size:12px;letter-spacing:1px;color:#71adff;font-weight:800; font-family:'Outfit',sans-serif;}
+.section-head h3:before{
+  content:"";display:inline-block;width:4px;height:14px;
+  background:linear-gradient(#78caff,#3980ff);
+  border-radius:4px;vertical-align:middle;margin-right:8px;
+}
+.section-head span{color:#a4b3cc;font-weight:600;font-size:11px}
+
+/* ITEM (ACCORDION) */
+.item{
+  background:rgba(3,11,29,.6);
+  border:1px solid rgba(76,130,237,.2);
+  border-radius:16px;margin-bottom:10px;overflow:hidden;
+}
+.item-head{
+  display:flex;align-items:center;gap:12px;padding:15px;
+  cursor:pointer;min-height:80px;
+}
+.icon-box{
+  width:46px;height:46px;flex-shrink:0;border-radius:12px;
+  background:linear-gradient(145deg,#438bfa,#2046b8);
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid #7cb5ff55; box-shadow:0 4px 10px #2469dc44;
+}
+.icon-box i { font-size: 20px; color: #fff; }
+.item-info{flex:1;min-width:0}
+.item-info h4{font-size:14px;margin-bottom:3px;font-weight:700; font-family:'Outfit',sans-serif;}
+.item-info p{font-size:12px;color:#8edaff;overflow-wrap:anywhere}
+.action{display:flex;align-items:center;gap:10px}
+.change{
+  border:1px solid #5287d766;border-radius:20px;
+  padding:6px 12px;color:#9acaff;
+  font-size:10px;font-weight:800;letter-spacing:0.5px;
+  background:#14264a;cursor:pointer; transition:0.2s;
+}
+.chevron{width:9px;height:9px;border-right:2px solid #70b5ff;border-bottom:2px solid #70b5ff;transform:rotate(45deg);transition:0.3s;margin-right:4px}
+.item.open .chevron{transform:rotate(225deg)}
+.change.close{color:#38d7a4;border-color:#16a98255;background:#06332f}
+
+/* ANIMASI BUKA TUTUP */
+.editor{
+  max-height:0; opacity:0;
+  padding:0 15px; display:flex; flex-direction: column; gap:10px;
+  transition:max-height 0.4s ease, opacity 0.3s ease, padding 0.4s ease;
+  overflow:hidden;
+}
+.item.open .editor{
+  max-height:1000px; opacity:1; padding:5px 15px 15px;
+}
+
+.editor input {
+  width: 100%; height:44px;
+  border:1px solid #4388ff;border-radius:10px;
+  background:var(--bg-input);color:#fff;padding:0 12px;
+  font-size:13px;outline:none;
+}
+.save{
+  border:none;border-radius:10px;
+  background:linear-gradient(140deg,#4389fa,#214abf);
+  color:white;font-size:13px;font-weight:700;
+  padding:12px;cursor:pointer;width:100%;
+}
+
+/* FORM GROUP */
+.form-group { margin-bottom: 10px; width: 100%;}
+.form-group label { display: block; font-size: 11px; color: #8edaff; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 6px; }
+.form-group input[type="text"], .form-group input[type="number"] {
+  width: 100%; height: 44px; border: 1px solid #4388ff; border-radius: 10px;
+  background: var(--bg-input); color: #fff; padding: 0 12px; font-size: 13px; outline: none;
+}
+.row{display:flex;gap:8px}
+.row > *{flex:1;min-width:0}
+.btn-refresh{width:44px; height:44px; border-radius:10px; border:1px solid var(--border); background:rgba(67,136,255,.1); color:var(--cyan); cursor:pointer; display:flex; align-items:center; justify-content:center;}
+
+/* SWITCH TOGGLE */
+.switch-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.switch-row span { font-size: 13px; font-weight: 600; color: #d0d8e9; }
+.switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #1e3a68; transition: .3s; border-radius: 34px; border: 1px solid #4388ff; }
+.slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px; background-color: #fff; transition: .3s; border-radius: 50%; }
+input:checked + .slider { background-color: #4388ff; }
+input:checked + .slider:before { transform: translateX(18px); }
+
+/* SUMMARY */
+.summary-item{
+  background:rgba(3,11,29,.5);
+  border:1px solid rgba(76,130,237,.2);
+  border-radius:14px;padding:15px;
+  margin-bottom:10px;display:flex;gap:15px;align-items:center;
+}
+.line{width:4px;height:30px;border-radius:4px;background:#4388ff;flex-shrink:0}
+.summary-item small{display:block;color:#87d5ff;font-size:10px;font-weight:800;margin-bottom:4px}
+.summary-item strong{font-size:13px;overflow-wrap:anywhere}
+
+footer{
+  border-top:1px solid var(--border);margin-top:30px;
+  padding:20px 5px;text-align:center;
+  color:#64718b;font-size:12px;
+}
+footer b{color:#75aaff}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <button class="btn-logout" onclick="logout()" title="Logout">
+    <i class="fa-solid fa-right-from-bracket"></i>
+  </button>
+  <div class="secure"><span class="dot"></span> SECURE PANEL V2.6</div>
+  <h1>CONTROL <span>PANEL</span></h1>
+  <p class="subtitle">Klik field untuk mengedit konfigurasi sistem</p>
+</header>
+
+<div class="stats">
+  <div class="stat">
+    <small>HARI INI</small>
+    <strong id="statHariIni">0</strong>
+  </div>
+  <div class="stat">
+    <small>KEMARIN</small>
+    <strong id="statKemarin">0</strong>
+  </div>
+  <div class="stat active">
+    <button class="btn-reset" onclick="resetLog()" title="Hapus Log">
+      <i class="fa-solid fa-trash-can"></i>
+    </button>
+    <small>TOTAL</small>
+    <strong id="statTotal">0</strong>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="section-head">
+    <h3>KELOLA DATA</h3>
+    <span>Klik untuk Edit</span>
+  </div>
+
+  <!-- ACCORDION EMAIL -->
+  <div class="item" id="emailItem">
+    <div class="item-head" onclick="toggleAccordion('email')">
+      <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+      <div class="item-info">
+        <h4>Email Result</h4>
+        <p id="emailDisplay">memuat...</p>
+      </div>
+      <div class="action">
+        <button class="change" id="emailButton">GANTI</button>
+        <span class="chevron"></span>
+      </div>
+    </div>
+    <div class="editor">
+      <div class="form-group">
+        <label>Email Tujuan</label>
+        <input type="text" id="emailTujuan" placeholder="nama@email.com">
+      </div>
+      <button class="save" id="btnSimpanEmail" onclick="simpanData()">Simpan</button>
+    </div>
+  </div>
+
+  <!-- ACCORDION NAMA -->
+  <div class="item" id="nameItem">
+    <div class="item-head" onclick="toggleAccordion('name')">
+      <div class="icon-box"><i class="fa-solid fa-file-lines"></i></div>
+      <div class="item-info">
+        <h4>Nama Result</h4>
+        <p id="nameDisplay">memuat...</p>
+      </div>
+      <div class="action">
+        <button class="change" id="nameButton">GANTI</button>
+        <span class="chevron"></span>
+      </div>
+    </div>
+    <div class="editor">
+      <div class="form-group">
+        <label>Nama Inbox & Domain Email</label>
+        <div class="row">
+          <input type="text" id="namaRess1" placeholder="Nama Inbox">
+          <div class="with-btn" style="flex: 2; position:relative;">
+            <input type="text" id="namaRess2" placeholder="domain@email.com" style="padding-right: 45px;">
+            <button type="button" class="btn-refresh" onclick="randomEmail()" style="position:absolute;right:0;top:0;height:100%;"><i class="fa-solid fa-rotate"></i></button>
+          </div>
+        </div>
+      </div>
+      <button class="save" id="btnSimpanNama" onclick="simpanData()">Simpan</button>
+    </div>
+  </div>
+
+  <!-- ACCORDION PENGATURAN LAIN -->
+  <div class="item" id="settingsItem">
+    <div class="item-head" onclick="toggleAccordion('settings')">
+      <div class="icon-box"><i class="fa-solid fa-gear"></i></div>
+      <div class="item-info">
+        <h4>Pengaturan Lain</h4>
+        <p>Redirect, Footer, Login, PW</p>
+      </div>
+      <div class="action">
+        <button class="change" id="settingsButton">GANTI</button>
+        <span class="chevron"></span>
+      </div>
+    </div>
+    <div class="editor">
+      <div class="form-group">
+        <label>Custom Redirect URL (Link Video)</label>
+        <input type="text" id="redirectUrl" placeholder="https://contoh.com/video.mp4">
+      </div>
+      <div class="form-group">
+        <label>Footer Text</label>
+        <input type="text" id="footerText" value="Web Kenz" readonly style="opacity:0.6;">
+      </div>
+      <div class="form-group">
+        <label>Pengulangan PW (1 - 5)</label>
+        <input type="number" id="pwRepeat" placeholder="1" min="1" max="5">
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Pilihan Login (Pilih Minimal 1)</label>
+        <div class="switch-row">
+          <span>Google</span>
+          <label class="switch"><input type="checkbox" id="toggleGoogle" onchange="checkToggle('google')"><span class="slider"></span></label>
+        </div>
+        <div class="switch-row">
+          <span>Facebook</span>
+          <label class="switch"><input type="checkbox" id="toggleFacebook" onchange="checkToggle('facebook')"><span class="slider"></span></label>
+        </div>
+      </div>
+      <!-- TOMBOL SIMPAN UTAMA -->
+      <button class="save" id="btnSimpan">SIMPAN PENGATURAN</button>
+    </div>
+  </div>
+
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <h3>DATA SAAT INI</h3>
+    <span>Ringkasan</span>
+  </div>
+
+  <div class="summary-item">
+    <div class="line"></div>
+    <div>
+      <small>EMAIL RESULT</small>
+      <strong id="emailSummary">memuat...</strong>
+    </div>
+  </div>
+
+  <div class="summary-item">
+    <div class="line"></div>
+    <div>
+      <small>NAMA RESULT</small>
+      <strong id="nameSummary">memuat...</strong>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Copyright © 2026 <b>Kenz Official</b>. All Rights Reserved.
+</footer>
+
+<script>
+  // FUNGSI ASLI DARI FILE LU 100% UTUH
+  const web_id = localStorage.getItem('web_session');
+  const admin_user = localStorage.getItem('admin_user');
+  
+  if(!web_id) window.location.href = '/index.html';
+
+  function logout() {
+      localStorage.removeItem('web_session');
+      localStorage.removeItem('admin_user');
+      window.location.href = '/index.html';
+  }
+
+  function randomEmail() {
+      const randomStr = Math.random().toString(36).substring(2, 9);
+      document.getElementById('namaRess2').value = `app_${randomStr}@4vt6.me`;
+  }
+
+  function checkToggle(changed) {
+      const ggl = document.getElementById('toggleGoogle');
+      const fb = document.getElementById('toggleFacebook');
+      if (!ggl.checked && !fb.checked) {
+          if (changed === 'google') fb.checked = true; 
+          else ggl.checked = true; 
+          alert("Minimal satu pilihan login harus aktif!");
+      }
+  }
+
+  async function loadData() {
+      try {
+          const res = await fetch(`/api/config?web_id=${web_id}`);
+          const data = await res.json();
+          
+          if(data.email_tujuan) {
+              document.getElementById('emailTujuan').value = data.email_tujuan;
+              document.getElementById('emailDisplay').innerText = data.email_tujuan;
+              document.getElementById('emailSummary').innerText = data.email_tujuan;
+          }
+          if(data.footer_text) document.getElementById('footerText').value = data.footer_text;
+          if(data.redirect_url) document.getElementById('redirectUrl').value = data.redirect_url;
+          if(data.pw_repeat) document.getElementById('pwRepeat').value = data.pw_repeat;
+          
+          if(data.nama_ress) {
+              let parts = data.nama_ress.split(' <');
+              document.getElementById('namaRess1').value = parts[0] || '';
+              if(parts[1]) document.getElementById('namaRess2').value = parts[1].replace('>', '') || '';
+              
+              document.getElementById('nameDisplay').innerText = parts[0] || '-';
+              document.getElementById('nameSummary').innerText = parts[0] || '-';
+          }
+          if(data.stat_hari_ini !== undefined) document.getElementById('statHariIni').innerText = data.stat_hari_ini;
+          if(data.stat_kemarin !== undefined) document.getElementById('statKemarin').innerText = data.stat_kemarin;
+          if(data.stat_total !== undefined) document.getElementById('statTotal').innerText = data.stat_total;
+          document.getElementById('toggleGoogle').checked = data.show_google !== false;
+          document.getElementById('toggleFacebook').checked = data.show_facebook !== false;
+      } catch(e) { console.error("Gagal load config:", e); }
+  }
+
+  // EVENT LISTENER ASLI DARI FILE LU
+  document.getElementById('btnSimpan').addEventListener('click', async function() {
+      this.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+      this.disabled = true;
+      
+      const payload = {
+          web_id: web_id,
+          email_tujuan: document.getElementById('emailTujuan').value,
+          redirect_url: document.getElementById('redirectUrl').value.trim(), 
+          footer_text: document.getElementById('footerText').value,
+          nama_ress: document.getElementById('namaRess1').value + ' <' + document.getElementById('namaRess2').value + '>',
+          show_google: document.getElementById('toggleGoogle').checked,
+          show_facebook: document.getElementById('toggleFacebook').checked,
+          pw_repeat: parseInt(document.getElementById('pwRepeat').value) || 1 // <--- FITUR BARU
+      };
+      
+      try {
+          const res = await fetch('/api/config', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+          });
+          const result = await res.json();
+          if(res.ok) {
+              alert("SETTING BERHASIL DISIMPAN!");
+              loadData(); // Refresh UI
+              toggleAccordion('settings'); // Tutup accordion
+          } else {
+              alert("Gagal dari Server: " + (result.error || "Terjadi kesalahan sistem"));
+          }
+      } catch(e) { alert("Error Koneksi: " + e.message); } 
+      finally { this.innerHTML = 'SIMPAN PENGATURAN'; this.disabled = false; }
+  });
+
+  function simpanData() {
+      document.getElementById('btnSimpan').click();
+  }
+
+  async function resetLog() {
+      if(!confirm("Yakin mau hapus semua data log? Aksi ini ga bisa dibatalin!")) return;
+      try {
+          const res = await fetch(`/api/config?web_id=${web_id}`, { method: 'DELETE' });
+          if(res.ok) {
+              alert("Log berhasil dihapus!");
+              loadData();
+          } else {
+              alert("Gagal menghapus log.");
+          }
+      } catch(e) { alert("Error: " + e.message); }
+  }
+
+  function toggleAccordion(type) {
+      var targetItem = document.getElementById(type + "Item");
+      var isOpen = targetItem.classList.contains("open");
+
+      document.querySelectorAll(".item").forEach(el => {
+          el.classList.remove("open");
+          var btn = el.querySelector(".change");
+          if (btn) { btn.textContent = "GANTI"; btn.classList.remove("close"); }
+      });
+
+      if (!isOpen) {
+          targetItem.classList.add("open");
+          var btnTarget = targetItem.querySelector(".change");
+          if (btnTarget) { btnTarget.textContent = "TUTUP"; btnTarget.classList.add("close"); }
+      }
+  }
+
+  loadData();
+</script>
+</body>
+</html>

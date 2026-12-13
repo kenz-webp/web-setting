@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Login - Web Setting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --bg-main: #050814;
+    --bg-card: #0f1b35;
+    --bg-input: #050b18;
+    --blue: #4388ff;
+    --border: rgba(77,137,255,.25);
+    --text-main: #ffffff;
+    --text-muted: #8edaff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    color:var(--text-main);
+    background:radial-gradient(ellipse at 50% 0%,#112854 0%,transparent 50%),var(--bg-main);
+    overflow-x:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+  }
+
+  .wrap{position:relative;z-index:1;width:100%;max-width:400px}
+
+  .brand{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    margin-bottom:26px;
+  }
+  .mark{
+    width:56px;height:56px;
+    border-radius:18px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,#438bfa,#2046b8);
+    color:#fff;
+    font-size:22px;
+    border:1px solid #7cb5ff55;
+    box-shadow:0 8px 20px #2469dc55;
+  }
+  .brand h1{
+    font-family:'Outfit',sans-serif;
+    font-size:21px;
+    font-weight:600;
+    color:var(--text-main);
+  }
+  .brand p{
+    font-size:13px;
+    color:var(--text-muted);
+    margin-top:-6px;
+  }
+
+  .card{
+    background:linear-gradient(145deg,rgba(15,30,62,.95),rgba(9,19,43,.95));
+    border:1px solid var(--border);
+    border-radius:26px;
+    padding:30px 22px 26px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+  }
+
+  .field-label{
+    display:block;
+    font-size:12.5px;
+    color:var(--text-muted);
+    margin-bottom:8px;
+  }
+  .group{margin-bottom:18px}
+
+  .input-wrap{position:relative}
+  .input-wrap i.leading{
+    position:absolute;
+    left:14px;top:50%;
+    transform:translateY(-50%);
+    color:var(--text-muted);
+    font-size:14px;
+    pointer-events:none;
+  }
+  .input-wrap .input{padding-left:40px}
+
+  .input{
+    width:100%;
+    height:46px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    background:var(--bg-input);
+    padding:0 13px;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:500;
+    color:var(--text-main);
+    outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .input::placeholder{color:#58657d}
+  .input:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(67,136,255,.2);
+  }
+
+  .toggle-pass{
+    position:absolute;
+    right:5px;top:5px;
+    width:36px;height:36px;
+    border-radius:10px;
+    border:none;
+    background:transparent;
+    color:var(--text-muted);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .toggle-pass:hover{background:rgba(67,136,255,.1)}
+
+  .remember{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:var(--text-muted);
+    font-size:13px;
+    margin-bottom:22px;
+  }
+  .remember input{accent-color:var(--blue)}
+
+  .btn-login{
+    width:100%;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(140deg,#4389fa,#214abf);
+    color:#fff;
+    font-family:'Outfit',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    height:48px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(40,99,217,.4);
+    transition:.2s;
+  }
+  .btn-login:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="mark"><i class="fa-solid fa-paper-plane"></i></div>
+    <h1>Web Setting</h1>
+    <p>Masuk untuk melanjutkan</p>
+  </div>
+
+  <section class="card">
+    <div class="group">
+      <label class="field-label">Username</label>
+      <div class="input-wrap">
+        <i class="fa-solid fa-user leading"></i>
+        <input type="text" class="input" id="loginUsername" placeholder="username">
+      </div>
+    </div>
+
+    <div class="group">
+      <label class="field-label">Password</label>
+      <div class="input-wrap">
+        <i class="fa-solid fa-lock leading"></i>
+        <input type="password" class="input" id="loginPassword" placeholder="••••••••">
+        <button type="button" class="toggle-pass" id="togglePass"><i class="fa-solid fa-eye"></i></button>
+      </div>
+    </div>
+
+    <label class="remember">
+      <input type="checkbox">
+      Ingat saya
+    </label>
+
+    <button type="button" class="btn-login" id="btnLogin"><i class="fa-solid fa-right-to-bracket"></i> Masuk</button>
+  </section>
+</div>
+
+<script>
+  // Cek session, kalo udah login lempar ke dashboard
+  if(localStorage.getItem('web_session')) {
+      window.location.href = '/dashboard.html';
+  }
+
+  const toggleBtn = document.getElementById('togglePass');
+  const passInput = document.getElementById('loginPassword');
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = passInput.type === 'password';
+    passInput.type = isHidden ? 'text' : 'password';
+    toggleBtn.innerHTML = isHidden
+      ? '<i class="fa-solid fa-eye-slash"></i>'
+      : '<i class="fa-solid fa-eye"></i>';
+  });
+
+  // LOGIKA LOGIN
+  document.getElementById('btnLogin').addEventListener('click', async function() {
+    const user = document.getElementById('loginUsername').value;
+    const pass = document.getElementById('loginPassword').value;
+    const btn = this;
+
+    if(!user || !pass) return alert("Harap isi Username dan Password!");
+
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
+    btn.disabled = true;
+
+    try {
+        const res = await fetch('/api/auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, password: pass })
+        });
+        const data = await res.json();
+
+        if(res.ok) {
+            localStorage.setItem('web_session', data.web_id); 
+            localStorage.setItem('admin_user', data.username); 
+            window.location.href = '/dashboard.html';
+        } else {
+            alert(data.error || "Login Gagal! Periksa kembali Username dan Password.");
+        }
+    } catch(e) {
+        alert("Koneksi Error: " + e.message);
+    } finally {
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk';
+        btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
